@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Music, Pause } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import lullaby from "@/assets/lullaby.mp3.asset.json";
 
 /**
  * Soft background melody (trimmed to a gentle 75s loop). Never autoplays —
@@ -13,7 +12,7 @@ export function MusicController() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    const audio = new Audio(lullaby.url);
+    const audio = new Audio("/media/lullaby.mp3");
     audio.loop = true;
     audio.volume = 0.45;
     audio.preload = "none";
